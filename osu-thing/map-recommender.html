@@ -4,8 +4,8 @@
 <head>
     <meta charset="utf-8" />
     <title>Random osu! Beatmap Recommender</title>
-    <link rel="stylesheet" href="/css/dark.css">
-    <link rel="stylesheet" href="/css/screen-alignment.css">
+    <link rel="stylesheet" href="../css/dark.css">
+    <link rel="stylesheet" href="../css/screen-alignment.css">
 </head>
 
 <body>
@@ -18,7 +18,7 @@
     </div>
 
     <div class="centre">
-        <button type="button" <!-- onclick="getRandomBeatmap()" -->>Open a Random Beatmap</button>
+        <button type="button" onclick="getRandomBeatmap()">Open a Random Beatmap</button>
 
         <pre>literally just a random number generator up to latest mapset id at the time of creation
         unranked or offensive beatmaps are possible i apologize in advance xd</pre>
@@ -34,20 +34,26 @@
                     apiKey = api;
                 }
 
-                function getRandomBeatmap() {
-                    if (apiKey != "") {
-                        var id = Math.floor(Math.random() * 2671892) + 1;
-                        const url = new URL(
-                            "https://osu.ppy.sh/api/get_beatmaps?k=" + apiKey + "&s=" + id
-                        );
+                async function getRandomBeatmap() {
+                    var id = Math.floor(Math.random() * 2671892) + 1;
+                    const url = new URL(
+                        "https://osu.ppy.sh/api/get_beatmaps?k=" + apiKey + "&s=" + id
+                    );
 
-                        fetch(url).then(response => response.json())
-                            .then(data => tryLoadBeatmap(id, data));
+                    try { 
+                        const response = await fetch(url);
+                        if (!response.ok) {
+                            throw new Error(`Response status: ${response.status}`);
+                        }
+
+                        const data = await response.json();
+                        tryLoadBeatmap(id, data);
                     }
-                    else {
-                        document.getElementById("loading").innerHTML = "api key unavailable can't search lol";
+                    catch (error) {
+                        document.getElementById("loading").innerHTML = "Search failed, it's possible the provided API key is invalid";
                         document.getElementById("loading").hidden = false;
                     }
+                    
                 }
 
                 function tryLoadBeatmap(mapID, mapData) {
