@@ -18,7 +18,7 @@
     </div>
 
     <div class="centre">
-        <button type="button" onclick="getRandomBeatmap()">Open a Random Beatmap</button>
+        <button type="button" <!-- onclick="getRandomBeatmap()" -->>Open a Random Beatmap</button>
 
         <pre>literally just a random number generator up to latest mapset id at the time of creation
         unranked or offensive beatmaps are possible i apologize in advance xd</pre>
@@ -32,7 +32,6 @@
 
                 function setApiKey(api) {
                     apiKey = api;
-                    console.log("API Key set to: " + apiKey);
                 }
 
                 function getRandomBeatmap() {
