@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Random osu! Beatmap Recommender</title>
+    <link rel="stylesheet" href="/css/dark.css">
+    <link rel="stylesheet" href="/css/screen-alignment.css">
+</head>
+
+<body>
+    <div class="topbox">
+        <form>
+            <label for="api">API Key:</label>
+            <input type="password" id="api" name="api">
+            <input type="button" value="Enter" onclick="setApiKey(document.getElementById('api').value)">
+        </form>
+    </div>
+
+    <div class="centre">
+        <button type="button" onclick="getRandomBeatmap()">Open a Random Beatmap</button>
+
+        <pre>literally just a random number generator up to latest mapset id at the time of creation
+        unranked or offensive beatmaps are possible i apologize in advance xd</pre>
+        <pre id="loading">Loaded beatmapset </pre>
+    </div>
+
+    <script>
+                document.getElementById("loading").hidden = true;
+
+                var apiKey = ""; // replace with user api key
+
+                function setApiKey(api) {
+                    apiKey = api;
+                    console.log("API Key set to: " + apiKey);
+                }
+
+                function getRandomBeatmap() {
+                    if (apiKey != "") {
+                        var id = Math.floor(Math.random() * 2671892) + 1;
+                        const url = new URL(
+                            "https://osu.ppy.sh/api/get_beatmaps?k=" + apiKey + "&s=" + id
+                        );
+
+                        fetch(url).then(response => response.json())
+                            .then(data => tryLoadBeatmap(id, data));
+                    }
+                    else {
+                        document.getElementById("loading").innerHTML = "api key unavailable can't search lol";
+                        document.getElementById("loading").hidden = false;
+                    }
+                }
+
+                function tryLoadBeatmap(mapID, mapData) {
+                    if (JSON.stringify(mapData) == "[]") {
+                        document.getElementById("loading").innerHTML = "Found deleted map, retrying in 2 seconds...";
+                        document.getElementById("loading").hidden = false;
+
+                        setTimeout(getRandomBeatmap, 2000);
+                    }
+                    else {
+                        document.getElementById("loading").innerHTML = "Loaded beatmapset " + mapID;
+                        document.getElementById("loading").hidden = false;
+
+                        window.open("https://osu.ppy.sh/beatmapsets/" + mapID, "_blank");
+                    }
+                }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,16 @@
+body {
+    background-color: white;
+    color: black;
+    margin: 90px 60px;
+
+    font-family: 'Lucida Console', monospace;
+}
+
+pre {
+    font-size: 15px;
+}
+
+a {
+    color: aqua;
+    text-decoration: none;
+}
