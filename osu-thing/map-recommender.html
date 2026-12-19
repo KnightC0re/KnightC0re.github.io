@@ -11,27 +11,31 @@
 <body>
     <div class="topbox">
         <form>
-            <label for="api">API Key:</label>
+            <label for="api" style="color:cyan; text-decoration: underline;"
+                   onclick="window.open('https://osu.ppy.sh/p/api/')" title="Request your API key here">API Key:</label>
             <input type="password" id="api" name="api">
             <input type="button" value="Enter" onclick="setApiKey(document.getElementById('api').value)">
         </form>
     </div>
+
+    <p id="update" style="text-align: center; color: black;">API Key Set!</p>
 
     <div class="centre">
         <button type="button" onclick="getRandomBeatmap()">Open a Random Beatmap</button>
 
         <pre>literally just a random number generator up to latest mapset id at the time of creation
         unranked or offensive beatmaps are possible i apologize in advance xd</pre>
-        <pre id="loading">Loaded beatmapset </pre>
+        <pre id="loading"></pre>
     </div>
 
     <script>
-                document.getElementById("loading").hidden = true;
-
                 var apiKey = ""; // replace with user api key
 
                 function setApiKey(api) {
                     apiKey = api;
+                    if (apiKey != "") {
+                        document.getElementById("update").style.color = "white";
+                    }
                 }
 
                 async function getRandomBeatmap() {
@@ -40,7 +44,7 @@
                         "https://osu.ppy.sh/api/get_beatmaps?k=" + apiKey + "&s=" + id
                     );
 
-                    try { 
+                    try {
                         const response = await fetch(url);
                         if (!response.ok) {
                             throw new Error(`Response status: ${response.status}`);
@@ -51,21 +55,18 @@
                     }
                     catch (error) {
                         document.getElementById("loading").innerHTML = "Search failed, it's possible the provided API key is invalid";
-                        document.getElementById("loading").hidden = false;
                     }
-                    
+
                 }
 
                 function tryLoadBeatmap(mapID, mapData) {
                     if (JSON.stringify(mapData) == "[]") {
                         document.getElementById("loading").innerHTML = "Found deleted map, retrying in 2 seconds...";
-                        document.getElementById("loading").hidden = false;
 
-                        setTimeout(getRandomBeatmap, 2000);
+                        setTimeout(getRandomBeatmap, 1000);
                     }
                     else {
                         document.getElementById("loading").innerHTML = "Loaded beatmapset " + mapID;
-                        document.getElementById("loading").hidden = false;
 
                         window.open("https://osu.ppy.sh/beatmapsets/" + mapID, "_blank");
                     }
