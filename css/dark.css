@@ -12,5 +12,5 @@ pre {
 
 a {
     color: aqua;
-    text-decoration: none;
+    text-decoration: underline;
 }

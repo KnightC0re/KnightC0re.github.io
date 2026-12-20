@@ -11,8 +11,7 @@
 <body>
     <div class="topbox">
         <form>
-            <label for="api" style="color:cyan; text-decoration: underline;"
-                   onclick="window.open('https://osu.ppy.sh/p/api/')" title="Request your API key here">API Key:</label>
+            <label for="api" title="Get your API key here!"><a href="https://osu.ppy.sh/p/api/" target="_blank">API Key:</a></label>
             <input type="password" id="api" name="api">
             <input type="button" value="Enter" onclick="setApiKey(document.getElementById('api').value)">
         </form>
@@ -25,7 +24,7 @@
 
         <pre>literally just a random number generator up to latest mapset id at the time of creation
         unranked or offensive beatmaps are possible i apologize in advance xd</pre>
-        <pre id="loading"></pre>
+        <pre id="loading" style="color: black;">i</pre>
     </div>
 
     <script>
@@ -54,6 +53,7 @@
                         tryLoadBeatmap(id, data);
                     }
                     catch (error) {
+                        document.getElementById("loading").style.color = "white";
                         document.getElementById("loading").innerHTML = "Search failed, it's possible the provided API key is invalid";
                     }
 
@@ -61,11 +61,13 @@
 
                 function tryLoadBeatmap(mapID, mapData) {
                     if (JSON.stringify(mapData) == "[]") {
+                        document.getElementById("loading").style.color = "white";
                         document.getElementById("loading").innerHTML = "Found deleted map, retrying in 2 seconds...";
 
                         setTimeout(getRandomBeatmap, 1000);
                     }
                     else {
+                        document.getElementById("loading").style.color = "white";
                         document.getElementById("loading").innerHTML = "Loaded beatmapset " + mapID;
 
                         window.open("https://osu.ppy.sh/beatmapsets/" + mapID, "_blank");
