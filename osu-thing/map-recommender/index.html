@@ -6,28 +6,35 @@
     <title>Random osu! Beatmap Recommender</title>
     <link rel="stylesheet" href="/css/dark.css">
     <link rel="stylesheet" href="/css/screen-alignment.css">
+    <style> body { text-align: center; } </style>
 </head>
 
 <body>
     <div class="topbox">
         <form>
-            <label for="api" title="Get your API key here!"><a href="https://osu.ppy.sh/p/api/" target="_blank">API Key:</a></label>
+            <label for="api" title="Get your API key here!
+
+                   i'll set up oauth when i learn it so you dont need to copy paste every time xd">
+                <a href="https://osu.ppy.sh/p/api/" target="_blank">API Key:</a></label>
             <input type="password" id="api" name="api">
             <input type="button" value="Enter" onclick="setApiKey(document.getElementById('api').value)">
         </form>
     </div>
 
-    <p id="update" style="text-align: center; color: black;">API Key Set!</p>
+    <pre>i just need this to verify missing maps
+    if you dont want to use it thats fine just that missing pages might pop up</pre>
+    <pre id="update" style="color: black;">API Key Set!</pre>
 
     <div class="centre">
         <button type="button" onclick="getRandomBeatmap()">Open a Random Beatmap</button>
 
-        <pre>literally just a random number generator up to latest mapset id at the time of creation
-        unranked or offensive beatmaps are possible i apologize in advance xd</pre>
+        <pre>literally just a random number generator up to latest mapset id at the time of creation xd
+        unranked or offensive beatmaps are possible im sorry in advance</pre>
         <pre id="loading" style="color: black;">i</pre>
     </div>
 
     <script>
+                const MapsetCount = 2674178; // latest mapset id at the time of creation
                 var apiKey = ""; // replace with user api key
 
                 function setApiKey(api) {
@@ -38,41 +45,51 @@
                 }
 
                 async function getRandomBeatmap() {
-                    var id = Math.floor(Math.random() * 2671892) + 1;
-                    const url = new URL(
-                        "https://osu.ppy.sh/api/get_beatmaps?k=" + apiKey + "&s=" + id
-                    );
+                    var id = Math.floor(Math.random() * MapsetCount) + 1;
 
-                    try {
-                        const response = await fetch(url);
-                        if (!response.ok) {
-                            throw new Error(`Response status: ${response.status}`);
+                    if (apiKey != "") {
+                        const url = new URL(
+                            "https://osu.ppy.sh/api/get_beatmaps?k=" + apiKey + "&s=" + id
+                        );
+
+                        try {
+                            const response = await fetch(url);
+                            if (!response.ok) {
+                                throw new Error(`Response status: ${response.status}`);
+                            }
+
+                            const data = await response.json();
+                            tryLoadBeatmap(id, data);
                         }
-
-                        const data = await response.json();
-                        tryLoadBeatmap(id, data);
+                        catch (error) {
+                            document.getElementById("loading").style.color = "white";
+                            document.getElementById("loading").innerHTML = "Search failed, it's possible the provided API key is invalid";
+                        }
                     }
-                    catch (error) {
-                        document.getElementById("loading").style.color = "white";
-                        document.getElementById("loading").innerHTML = "Search failed, it's possible the provided API key is invalid";
+                    else { // if no api key, skip missing map check
+                        openBeatmap(id);
                     }
-
                 }
 
                 function tryLoadBeatmap(mapID, mapData) {
                     if (JSON.stringify(mapData) == "[]") {
                         document.getElementById("loading").style.color = "white";
-                        document.getElementById("loading").innerHTML = "Found deleted map, retrying in 2 seconds...";
-
-                        setTimeout(getRandomBeatmap, 1000);
+                        document.getElementById("loading").innerHTML = "Found deleted map, retrying...";
+                        
+                        setTimeout(getRandomBeatmap, 500);
                     }
                     else {
-                        document.getElementById("loading").style.color = "white";
-                        document.getElementById("loading").innerHTML = "Loaded beatmapset " + mapID;
-
-                        window.open("https://osu.ppy.sh/beatmapsets/" + mapID, "_blank");
+                        openBeatmap(mapID);
                     }
                 }
+
+                function openBeatmap(mapID) {
+                    document.getElementById("loading").style.color = "white";
+                    document.getElementById("loading").innerHTML = "Loaded beatmapset " + mapID;
+
+                    window.open("https://osu.ppy.sh/beatmapsets/" + mapID, "_blank");
+                }
+
     </script>
 </body>
 
