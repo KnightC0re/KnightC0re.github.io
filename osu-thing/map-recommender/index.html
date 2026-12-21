@@ -23,14 +23,14 @@ i'll set up oauth when i learn it so you dont need to copy paste every time xd">
 
     <pre>i just need this to verify missing maps
     if you dont want to use it thats fine just that missing pages might pop up</pre>
-    <pre id="update" style="color: black;">API Key Set!</pre>
+    <pre id="update" style="visibility: hidden;">API Key Set!</pre>
 
     <div class="centre">
         <button type="button" onclick="getRandomBeatmap()">Open a Random Beatmap</button>
 
         <pre>literally just a random number generator up to latest mapset id at the time of creation xd
         unranked or offensive beatmaps are possible im sorry in advance</pre>
-        <pre id="loading" style="color: black;">i</pre>
+        <pre id="loading" style="visibility: hidden;">Loaded beatmapset </pre>
     </div>
 
     <script>
@@ -40,7 +40,7 @@ i'll set up oauth when i learn it so you dont need to copy paste every time xd">
                 function setApiKey(api) {
                     apiKey = api;
                     if (apiKey != "") {
-                        document.getElementById("update").style.color = "white";
+                        document.getElementById("update").style.visibility = "visible";
                     }
                 }
 
@@ -62,7 +62,7 @@ i'll set up oauth when i learn it so you dont need to copy paste every time xd">
                             tryLoadBeatmap(id, data);
                         }
                         catch (error) {
-                            document.getElementById("loading").style.color = "white";
+                            document.getElementById("loading").style.visibility = "visible";
                             document.getElementById("loading").innerHTML = "Search failed, it's possible the provided API key is invalid";
                         }
                     }
@@ -73,7 +73,7 @@ i'll set up oauth when i learn it so you dont need to copy paste every time xd">
 
                 function tryLoadBeatmap(mapID, mapData) {
                     if (JSON.stringify(mapData) == "[]") {
-                        document.getElementById("loading").style.color = "white";
+                        document.getElementById("loading").style.visibility = "visible";
                         document.getElementById("loading").innerHTML = "Found deleted map, retrying...";
                         
                         setTimeout(getRandomBeatmap, 500);
@@ -84,7 +84,7 @@ i'll set up oauth when i learn it so you dont need to copy paste every time xd">
                 }
 
                 function openBeatmap(mapID) {
-                    document.getElementById("loading").style.color = "white";
+                    document.getElementById("loading").style.visibility = "visible";
                     document.getElementById("loading").innerHTML = "Loaded beatmapset " + mapID;
 
                     window.open("https://osu.ppy.sh/beatmapsets/" + mapID, "_blank");
